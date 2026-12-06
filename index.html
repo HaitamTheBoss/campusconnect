@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Gestion des stages</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>CampusConnect</h1>
+        <p>Mini-CRM de gestion des entreprises partenaires et des offres de stage</p>
+    </header>
+
+    <main class="container">
+        <div id="feedback" class="feedback hidden"></div>
+
+        <section class="forms-grid">
+            <div class="card">
+                <h2>1. Ajouter une entreprise</h2>
+                <form id="form-entreprise">
+                    <label for="ent-nom">Nom de l'entreprise *</label>
+                    <input type="text" id="ent-nom" placeholder="Ex: Studio Pixel" required>
+
+                    <label for="ent-secteur">Secteur d'activité</label>
+                    <input type="text" id="ent-secteur" placeholder="Ex: Informatique">
+
+                    <label for="ent-ville">Ville</label>
+                    <input type="text" id="ent-ville" placeholder="Ex: Lille">
+
+                    <label for="ent-site">Site web</label>
+                    <input type="url" id="ent-site" placeholder="https://exemple.fr">
+
+                    <button type="submit" class="btn-primary">Enregistrer l'entreprise</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>2. Publier une offre</h2>
+                <form id="form-offre">
+                    <label for="offre-entreprise">Entreprise partenaire *</label>
+                    <select id="offre-entreprise" required>
+                        <option value="">-- Choisir une entreprise --</option>
+                    </select>
+
+                    <label for="offre-titre">Titre de l'offre *</label>
+                    <input type="text" id="offre-titre" placeholder="Ex: Stage Développeur Web" required>
+
+                    <label for="offre-type">Type de contrat *</label>
+                    <select id="offre-type">
+                        <option value="Stage">Stage</option>
+                        <option value="Alternance">Alternance</option>
+                    </select>
+
+                    <label for="offre-statut">Statut *</label>
+                    <select id="offre-statut">
+                        <option value="ouverte">ouverte</option>
+                        <option value="clôturée">clôturée</option>
+                    </select>
+
+                    <label for="offre-desc">Description</label>
+                    <textarea id="offre-desc" rows="2" placeholder="Missions principales..."></textarea>
+
+                    <button type="submit" class="btn-primary">Enregistrer l'offre</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="offers-section">
+            <h2>Offres disponibles</h2>
+            <div id="offres-list" class="offers-grid">
+                <p>Chargement des offres...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
